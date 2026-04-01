@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verify Certificate</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+        .container {
+            margin-top: 100px;
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input {
+            padding: 10px;
+            width: 80%;
+        }
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Verify Certificate</h2>
+
+    <form action="/verify" method="POST">
+        <input type="text" name="filename" placeholder="Enter file name (e.g., C1.jpeg)" required>
+        <br><br>
+        <button type="submit">Verify</button>
+    </form>
+
+    <a href="/">Back</a>
+</div>
+
+</body>
+</html>
