@@ -27,12 +27,15 @@ def generate_hash(filepath):
 
 # ---------------- IPFS FUNCTION ----------------
 def upload_to_ipfs(filepath):
-    result = os.popen(f'ipfs add "{filepath}"').read()
     try:
-        cid = result.split()[1]
+        result = os.popen(f'ipfs add "{filepath}"').read()
+        parts = result.split()
+        if len(parts) > 1:
+            return parts[1]
+        else:
+            return "CID_NOT_AVAILABLE"
     except:
-        cid = "IPFS_ERROR"
-    return cid
+        return "IPFS_OFFLINE"
 
 # ---------------- HOME PAGE ----------------
 @app.route("/")
